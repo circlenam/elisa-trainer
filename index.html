@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELISA 정량분석 트레이너</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ══ 홈 화면 ══ -->
+<div id="screen-home" class="screen active">
+  <div class="home-bg"></div>
+  <div class="home-content">
+    <div class="home-badge">🧬 K-HiTech Platform · ELISA 교육</div>
+    <h1 class="home-title">ELISA 정량분석<br>실습 트레이너</h1>
+    <p class="home-sub">Indirect ELISA · Sandwich ELISA · SkanIt 소프트웨어<br>실험 전 주의사항부터 데이터 분석까지</p>
+    <div class="home-meta">
+      <div class="meta-item"><span class="meta-num" id="highScore">0</span><span class="meta-lbl">최고 점수</span></div>
+      <div class="meta-item"><span class="meta-num" id="playCount">0</span><span class="meta-lbl">플레이 횟수</span></div>
+      <div class="meta-item"><span class="meta-num">24</span><span class="meta-lbl">총 단계</span></div>
+    </div>
+    <button class="btn-start" onclick="showGuide()">트레이닝 시작</button>
+    <button class="btn-guide-link" onclick="showGuide()">게임 안내 ▾</button>
+  </div>
+</div>
+
+<!-- ══ 게임 안내 ══ -->
+<div id="screen-guide" class="screen">
+  <div class="guide-wrap">
+    <h2 class="guide-title">게임 안내</h2>
+    <div class="guide-goal">
+      <h3>게임 목표</h3>
+      <p>Indirect ELISA 실험 프로토콜을 단계별로 학습합니다.<br>각 단계에서 올바른 행동·수치·조작을 선택하여 실험을 완성하세요.</p>
+    </div>
+    <div class="guide-modes">
+      <div class="mode-card mode-practice">
+        <div class="mode-icon">🟢</div>
+        <h4>연습 모드</h4>
+        <ul>
+          <li>클릭 위치 하이라이트 안내</li>
+          <li>단계 설명 상세 표시</li>
+          <li>힌트 무제한</li>
+          <li>틀려도 즉시 피드백</li>
+        </ul>
+      </div>
+      <div class="mode-card mode-exam">
+        <div class="mode-icon">🔴</div>
+        <h4>시험 모드</h4>
+        <ul>
+          <li>힌트 3회만 제공</li>
+          <li>20분 제한시간</li>
+          <li>오답 시 감점</li>
+          <li>최종 S~F 등급 평가</li>
+        </ul>
+      </div>
+      <div class="mode-card mode-free">
+        <div class="mode-icon">🔵</div>
+        <h4>자유 탐색</h4>
+        <ul>
+          <li>이론·프로토콜 자유 열람</li>
+          <li>용어 설명 표시</li>
+          <li>순서 제한 없음</li>
+          <li>메뉴얼 대체 학습</li>
+        </ul>
+      </div>
+    </div>
+    <div class="guide-steps">
+      <h3>학습 단계 구성</h3>
+      <div class="step-list">
+        <div class="step-item"><span class="step-n">1</span>ELISA 이론 (종류, 원리)</div>
+        <div class="step-item"><span class="step-n">2</span>실험 전 주의사항 및 피펫팅</div>
+        <div class="step-item"><span class="step-n">3</span>시약 준비 (PBS, Wash buffer, 희석)</div>
+        <div class="step-item"><span class="step-n">4</span>Protein Coating (항원 코팅 및 Serial dilution)</div>
+        <div class="step-item"><span class="step-n">5</span>Wash (세척 과정)</div>
+        <div class="step-item"><span class="step-n">6</span>1차 항체 결합 및 세척</div>
+        <div class="step-item"><span class="step-n">7</span>2차 항체 결합 및 세척</div>
+        <div class="step-item"><span class="step-n">8</span>Substrate (TMB) 처리 및 Stop solution</div>
+        <div class="step-item"><span class="step-n">9</span>SkanIt 소프트웨어 설정 및 측정</div>
+        <div class="step-item"><span class="step-n">10</span>데이터 해석 및 마무리</div>
+      </div>
+    </div>
+    <button class="btn-next" onclick="showModeSelect()">시작하기 →</button>
+  </div>
+</div>
+
+<!-- ══ 모드 선택 ══ -->
+<div id="screen-mode" class="screen">
+  <div class="mode-select-wrap">
+    <h2>모드 선택</h2>
+    <div class="mode-select-grid">
+      <div class="mode-select-card" onclick="startGame('practice')">
+        <div class="msc-top practice">
+          <span class="msc-icon">🟢</span>
+          <h3>연습 모드</h3>
+          <p>클릭 위치 안내 + 상세 설명<br>초보자 · 복습용</p>
+        </div>
+        <ul class="msc-list">
+          <li>✅ 힌트 무제한</li>
+          <li>✅ 상세 설명</li>
+          <li>✅ 재시도 가능</li>
+        </ul>
+        <button class="msc-btn practice-btn">시작</button>
+      </div>
+      <div class="mode-select-card featured" onclick="startGame('exam')">
+        <div class="msc-badge">추천</div>
+        <div class="msc-top exam">
+          <span class="msc-icon">🔴</span>
+          <h3>시험 모드</h3>
+          <p>힌트 제한 + 타이머<br>평가 · 숙련도 확인</p>
+        </div>
+        <ul class="msc-list">
+          <li>⚠️ 힌트 3회</li>
+          <li>⏱ 20분 제한</li>
+          <li>🏆 S~F 등급</li>
+        </ul>
+        <button class="msc-btn exam-btn">시작</button>
+      </div>
+      <div class="mode-select-card" onclick="startGame('free')">
+        <div class="msc-top free">
+          <span class="msc-icon">🔵</span>
+          <h3>자유 탐색</h3>
+          <p>이론·프로토콜 자유 열람<br>메뉴얼 학습용</p>
+        </div>
+        <ul class="msc-list">
+          <li>📖 제한 없음</li>
+          <li>💡 용어 설명</li>
+          <li>🔍 전체 탐색</li>
+        </ul>
+        <button class="msc-btn free-btn">시작</button>
+      </div>
+    </div>
+    <button class="btn-back" onclick="showGuide()">← 뒤로</button>
+  </div>
+</div>
+
+<!-- ══ 게임 화면 ══ -->
+<div id="screen-game" class="screen">
+
+  <!-- 상단 HUD -->
+  <div class="hud">
+    <div class="hud-left">
+      <button class="hud-home" onclick="confirmHome()">🏠</button>
+      <span class="hud-mode-badge" id="hudMode">연습</span>
+      <span class="hud-step" id="hudStep">단계 1 / 24</span>
+    </div>
+    <div class="hud-center">
+      <div class="hud-score" id="hudScore">0</div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-timer" id="hudTimer">20:00</div>
+      <button class="hud-hint" id="hintBtn" onclick="showHint()">💡 힌트 <span id="hintCount">∞</span></button>
+    </div>
+  </div>
+
+  <!-- 진행 바 -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <!-- 메인 게임 영역 -->
+  <div class="game-area">
+
+    <!-- 왼쪽: 실험대 패널 -->
+    <div class="lab-panel">
+      <div class="lab-panel-title">실험대 패널</div>
+      <div class="lab-visual" id="labVisual">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </div>
+
+    <!-- 오른쪽: 정보 패널 -->
+    <div class="info-panel">
+      <div class="step-header">
+        <div class="step-phase" id="stepPhase">Phase 1</div>
+        <div class="step-name" id="stepName">단계명</div>
+      </div>
+      <div class="step-body">
+        <div class="step-action" id="stepAction"><span class="action-icon">🎯</span> <span id="actionText">행동</span></div>
+        <div class="step-reason" id="stepReason"><span class="reason-icon">💡</span> <span id="reasonText">이유</span></div>
+        <div class="step-warning" id="stepWarning"><span class="warning-icon">⚠️</span> <span id="warningText">주의</span></div>
+      </div>
+
+      <!-- 문제 영역 -->
+      <div class="quiz-area" id="quizArea">
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <!-- 참조 정보 -->
+      <div class="ref-panel" id="refPanel">
+        <div class="ref-title">📋 분석 조건 참조</div>
+        <div class="ref-content" id="refContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 오답 팝업 -->
+  <div class="popup-overlay" id="wrongPopup">
+    <div class="popup wrong-popup">
+      <div class="popup-icon">✗</div>
+      <h3>틀렸습니다</h3>
+      <p id="wrongMsg">다시 시도해 주세요.</p>
+      <button onclick="closeWrong()">다시 시도</button>
+    </div>
+  </div>
+
+  <!-- 힌트 팝업 -->
+  <div class="popup-overlay" id="hintPopup">
+    <div class="popup hint-popup">
+      <div class="popup-icon">💡</div>
+      <h3>힌트</h3>
+      <p id="hintText"></p>
+      <button onclick="closeHint()">확인</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ 결과 화면 ══ -->
+<div id="screen-result" class="screen">
+  <div class="result-wrap">
+    <div class="result-grade" id="resultGrade">S</div>
+    <h2 class="result-title">실험 완료!</h2>
+    <p class="result-sub">모든 ELISA 절차를 성공적으로 수행했습니다.</p>
+    <div class="result-stats">
+      <div class="rstat"><span class="rstat-n" id="rScore">0</span><span class="rstat-l">점수</span></div>
+      <div class="rstat"><span class="rstat-n" id="rTime">-</span><span class="rstat-l">소요 시간</span></div>
+      <div class="rstat"><span class="rstat-n" id="rWrong">0</span><span class="rstat-l">오답 횟수</span></div>
+      <div class="rstat"><span class="rstat-n" id="rHint">0</span><span class="rstat-l">힌트 사용</span></div>
+    </div>
+    <div class="result-btns">
+      <button onclick="startGame(currentMode)">다시 하기</button>
+      <button class="btn-home-result" onclick="goHome()">🏠 홈으로</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/steps.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
